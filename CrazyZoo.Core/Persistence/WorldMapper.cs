@@ -93,8 +93,9 @@ public static class WorldMapper
                 // Konstruktor kontrollib ID-d ja nime. Hoidla loob reaktsioonide tellimused.
                 animal = group.RestoreAnimal(data.Id, data.Name);
             }
-            catch (ArgumentException ex)
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
             {
+                // Vigane nimi/ID või rikutud domeenireegel (rühm on täis)
                 throw new InvalidDataException($"Loom {data.Id}: {ex.Message}");
             }
 

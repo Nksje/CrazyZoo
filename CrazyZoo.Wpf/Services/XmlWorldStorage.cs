@@ -11,25 +11,34 @@ public class XmlWorldStorage : IWorldStorage
 
     public async Task SaveAsync(WorldDto world, string path, CancellationToken token = default)
     {
-        await using FileStream stream = File.Create(path);
-        _serializer.Serialize(stream, world);
+        try
+        {
+            await using FileStream stream = File.Create(path);
+            _serializer.Serialize(stream, world);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            throw new WorldStorageException("Faili ei saanud kirjutada: " + ex.Message, ex);
+        }
     }
 
     public async Task<WorldDto> LoadAsync(string path, CancellationToken token = default)
     {
-        await using FileStream stream = File.OpenRead(path);
         try
         {
+            await using FileStream stream = File.OpenRead(path);
             WorldDto? world = _serializer.Deserialize(stream) as WorldDto;
-            if (world == null)
-                throw new InvalidDataException("XML-fail on tühi.");
-            return world;
+            return world ?? throw new WorldStorageException("XML-fail on tühi.");
         }
         catch (InvalidOperationException ex)
         {
             // "Root element is missing", vale juurelement, vale väärtuse tüüp jne
             string reason = ex.InnerException?.Message ?? ex.Message;
-            throw new InvalidDataException("Fail ei ole korrektne XML: " + reason);
+            throw new WorldStorageException("Fail ei ole korrektne XML: " + reason, ex);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new WorldStorageException("Faili ei saanud lugeda: " + ex.Message, ex);
         }
     }
 }

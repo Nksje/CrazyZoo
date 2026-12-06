@@ -1,6 +1,8 @@
 ﻿namespace CrazyZoo.Core;
 
-// Kogu loomaaed: iga rühm on oma tüübipõhine hoidla
+// Kogu loomaaed: iga rühm on oma tüübipõhine hoidla.
+// Vol.5 (DDD): agregaadi juur (Aggregate Root). Maailm jagab ID-sid, viib loomi rühmade vahel
+// ja salvestatakse/laaditakse tervikuna ühe operatsioonina.
 public class ZooWorld
 {
     private readonly List<IAnimalSection> _sections = new();
@@ -54,6 +56,10 @@ public class ZooWorld
     {
         if (ReferenceEquals(from, to)) return;
         if (!to.Accepts(animal)) throw new ArgumentException($"{animal.Name} ei sobi rühma {to.Name}.");
+
+        // Vol.5: täis rühma kontroll ENNE eemaldamist, muidu kaoks loom mõlemast rühmast
+        if (to.IsFull) throw new InvalidOperationException($"Rühm {to.Name} on täis ({to.Capacity} kohta).");
+
         if (!from.Remove(animal)) throw new ArgumentException("Loom pole lähterühmas.");
         to.AddExisting(animal);
     }

@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using CrazyZoo.Core;
 using CrazyZoo.Core.Forecast;
+using CrazyZoo.Wpf.Properties;
 
 namespace CrazyZoo.Wpf.ViewModels;
 
@@ -31,10 +32,10 @@ public class ForecastViewModel : ViewModelBase
     private int _selectedDays = 3_000_000;
     private bool _isRunning;
     private string _snapshotText = string.Empty;
-    private string _statusText = "Vali loomad ja töömaht ning käivita arvutus.";
+    private string _statusText = Strings.ForecastInitialStatus;
     private string _elapsedText = string.Empty;
     private string _totalText = string.Empty;
-    private string _comparisonText = "Käivita mõlemad režiimid, et neid võrrelda.";
+    private string _comparisonText = Strings.CompareInitial;
 
     // Viimaste käivituste tulemused võrdlemiseks
     private List<JobReport>? _lastSequential;
@@ -63,7 +64,7 @@ public class ForecastViewModel : ViewModelBase
         CancelCommand = new RelayCommand(Cancel, () => IsRunning);
 
         // Taimer näitab, et UI elab arvutuse ajal edasi
-        _timer.Tick += (s, e) => ElapsedText = $"Möödunud aeg: {_runStopwatch.Elapsed.TotalSeconds:F1} s";
+        _timer.Tick += (s, e) => ElapsedText = string.Format(Strings.ElapsedFormat, _runStopwatch.Elapsed.TotalSeconds);
 
         TakeSnapshot();
     }
@@ -108,7 +109,7 @@ public class ForecastViewModel : ViewModelBase
         foreach (Animal animal in _world.AllAnimals)
             Choices.Add(new AnimalChoice(animal.CreateSnapshot()));
 
-        SnapshotText = $"Hetktõmmis tehtud kell {DateTime.Now:HH:mm:ss} ({Choices.Count} looma)";
+        SnapshotText = string.Format(Strings.SnapshotFormat, DateTime.Now, Choices.Count);
         ClearComparison();
     }
 
@@ -116,7 +117,7 @@ public class ForecastViewModel : ViewModelBase
     {
         _lastSequential = null;
         _lastParallel = null;
-        ComparisonText = "Käivita mõlemad režiimid, et neid võrrelda.";
+        ComparisonText = Strings.CompareInitial;
     }
 
     private async Task RunAsync(bool parallel)
@@ -131,14 +132,14 @@ public class ForecastViewModel : ViewModelBase
 
         if (jobs.Count == 0)
         {
-            StatusText = "Vali vähemalt üks loom.";
+            StatusText = Strings.SelectAtLeastOne;
             return;
         }
 
-        string modeName = parallel ? "Paralleelne" : "Järjestikune";
+        string modeName = parallel ? Strings.ModeParallel : Strings.ModeSequential;
         Report.Clear();
         TotalText = string.Empty;
-        StatusText = $"{modeName} arvutus käib ({jobs.Count} looma, {SelectedDays:N0} päeva)...";
+        StatusText = string.Format(Strings.RunningFormat, modeName, jobs.Count, SelectedDays);
 
         // Iga lõpetatud loom ilmub kohe raportisse (Progress viib andmed UI-lõime)
         Progress<JobReport> progress = new Progress<JobReport>(report => Report.Add(report));
@@ -176,8 +177,8 @@ public class ForecastViewModel : ViewModelBase
         int errors = results.Count(r => r.Status == JobStatus.Viga);
         int canceled = results.Count(r => r.Status == JobStatus.Tühistatud);
 
-        TotalText = $"{modeName}: kogu töö aeg {total.TotalSeconds:F2} s";
-        StatusText = $"Valmis. Õnnestus: {ok}, viga: {errors}, tühistatud: {canceled}.";
+        TotalText = string.Format(Strings.TotalFormat, modeName, total.TotalSeconds);
+        StatusText = string.Format(Strings.DoneFormat, ok, errors, canceled);
         ElapsedText = string.Empty;
 
         if (parallel)
@@ -197,20 +198,20 @@ public class ForecastViewModel : ViewModelBase
     private void Cancel()
     {
         _cts?.Cancel(); // sama token jõuab kõigi arvutusteni
-        StatusText = "Tühistan...";
+        StatusText = Strings.Canceling;
     }
 
     private void UpdateComparison()
     {
         if (_lastSequential == null || _lastParallel == null)
         {
-            ComparisonText = "Käivita ka teine režiim, et neid võrrelda.";
+            ComparisonText = Strings.CompareRunOther;
             return;
         }
 
         if (_lastSequential.Count != _lastParallel.Count)
         {
-            ComparisonText = "Režiimides valiti erinev arv loomi – sisend pole sama.";
+            ComparisonText = Strings.CompareDifferentInput;
             return;
         }
 
@@ -229,17 +230,17 @@ public class ForecastViewModel : ViewModelBase
             }
         }
 
-        string times = $"Järjestikune: {_lastSequentialTime.TotalSeconds:F2} s | Paralleelne: {_lastParallelTime.TotalSeconds:F2} s";
+        string times = string.Format(Strings.CompareTimesFormat, _lastSequentialTime.TotalSeconds, _lastParallelTime.TotalSeconds);
 
         // Aegu on aus võrrelda ainult siis, kui mõlemas režiimis tehti kogu töö ära
         if (compared == _lastSequential.Count && _lastParallelTime.TotalSeconds > 0)
-            times += $" | paralleelne oli {_lastSequentialTime.TotalSeconds / _lastParallelTime.TotalSeconds:F1}× kiirem.";
+            times += string.Format(Strings.CompareFasterFormat, _lastSequentialTime.TotalSeconds / _lastParallelTime.TotalSeconds);
         else
-            times += " | kiirust ei võrrelda, sest mõni arvutus lõppes vea või tühistusega.";
+            times += Strings.CompareNoSpeed;
 
         string results = compared == 0
-            ? "Tulemusi pole võrrelda (pole looma, kes õnnestus mõlemas režiimis)."
-            : $"Tulemused kattuvad: {same}/{compared} looma" + (same == compared ? " ✔" : " ✘");
+            ? Strings.CompareNoResults
+            : string.Format(Strings.CompareResultsFormat, same, compared) + (same == compared ? " ✔" : " ✘");
 
         ComparisonText = times + "\n" + results;
     }

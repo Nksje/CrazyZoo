@@ -1,17 +1,18 @@
 ﻿using System.Collections.ObjectModel;
-using System.IO;
 using System.Windows.Input;
 using CrazyZoo.Core;
 using CrazyZoo.Core.Persistence;
+using CrazyZoo.Core.Services;
+using CrazyZoo.Wpf.Properties;
 using CrazyZoo.Wpf.Services;
-using Microsoft.Data.SqlClient;
 
 namespace CrazyZoo.Wpf.ViewModels;
 
 public class MainViewModel : ViewModelBase
 {
-    // Vol.4: salvestusteenused tulevad DI kaudu konstruktorist
-    private readonly IWorldStorage _storage;
+    // Vol.4/5: teenused tulevad DI kaudu konstruktorist.
+    // ViewModel ei tea, kas all on fail, ADO.NET või EF Core (seal pole SQL-i ega EF-i).
+    private readonly WorldPersistenceService _worldService;
     private readonly IStorageLocationPicker _locationPicker;
 
     // Maailm pole enam readonly: laadimisel asendatakse see uuega
@@ -57,9 +58,9 @@ public class MainViewModel : ViewModelBase
     // Vol.3: prognooside vahekaart
     public ForecastViewModel Forecast { get; }
 
-    public MainViewModel(IWorldStorage storage, IStorageLocationPicker locationPicker)
+    public MainViewModel(WorldPersistenceService worldService, IStorageLocationPicker locationPicker)
     {
-        _storage = storage;
+        _worldService = worldService;
         _locationPicker = locationPicker;
 
         _world.Logged += AddLog;
@@ -149,10 +150,10 @@ public class MainViewModel : ViewModelBase
     }
 
     // Näitab, millise salvestusteostuse DI valis
-    public string StorageInfo => $"Teostus (DI): {_storage.GetType().Name} – {_locationPicker.Description}";
+    public string StorageInfo => string.Format(Strings.StorageInfoFormat, _worldService.StorageName, _locationPicker.Description);
 
     // Valitud looma andmed (UI uuendub PropertyChanged kaudu)
-    public string DetailsTitle => SelectedAnimal is null ? "Vali loom listist" : $"#{SelectedAnimal.Id} {SelectedAnimal}";
+    public string DetailsTitle => SelectedAnimal is null ? Strings.SelectAnimalHint : $"#{SelectedAnimal.Id} {SelectedAnimal}";
     public int SelectedEnergy => SelectedAnimal?.Energy ?? 0;
     public int SelectedHunger => SelectedAnimal?.Hunger ?? 0;
     public int SelectedMood => SelectedAnimal?.Mood ?? 0;
@@ -227,14 +228,15 @@ public class MainViewModel : ViewModelBase
         {
             Animal animal = SelectedSection.Create(NewName);
             Animals.Add(animal);
-            AddLog($"Lisati: #{animal.Id} {animal}");
+            AddLog(string.Format(Strings.LogAdded, animal.Id, animal));
             NewName = string.Empty;
             SelectedAnimal = animal;
             RefreshAll();
         }
-        catch (ArgumentException ex)
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
         {
-            AddLog("Viga: " + ex.Message); // vigane sisend ei muuda midagi
+            // Vigane nimi või domeenireegel (rühm on täis): midagi ei muutu
+            AddLog(string.Format(Strings.ErrorFormat, ex.Message));
         }
     }
 
@@ -247,7 +249,7 @@ public class MainViewModel : ViewModelBase
         if (SelectedSection.Remove(animal))
         {
             Animals.Remove(animal);
-            AddLog($"Eemaldati: #{animal.Id} {animal}");
+            AddLog(string.Format(Strings.LogRemoved, animal.Id, animal));
             SelectedAnimal = null;
             RefreshAll();
         }
@@ -264,14 +266,15 @@ public class MainViewModel : ViewModelBase
         try
         {
             _world.Move(animal, SelectedSection, target);
-            AddLog($"{animal.Name} viidi rühma {target.Title}.");
+            AddLog(string.Format(Strings.LogMoved, animal.Name, target.Title));
             Animals.Remove(animal);
             SelectedAnimal = null;
             RefreshAll();
         }
-        catch (ArgumentException ex)
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
         {
-            AddLog("Viga: " + ex.Message);
+            // Vale tüüp või sihtrühm on täis: loom jääb vanasse rühma
+            AddLog(string.Format(Strings.ErrorFormat, ex.Message));
         }
     }
 
@@ -282,7 +285,7 @@ public class MainViewModel : ViewModelBase
 
         if (!int.TryParse(FoodAmountText, out int amount))
         {
-            AddLog("Viga: toidukogus peab olema täisarv.");
+            AddLog(Strings.FoodNotInteger);
             return;
         }
 
@@ -324,7 +327,7 @@ public class MainViewModel : ViewModelBase
             return;
 
         if (SelectedAnimal is ISwimmable swimmer) AddLog(swimmer.Swim());
-        else AddLog($"{SelectedAnimal.Name} ei oska ujuda.");
+        else AddLog(string.Format(Strings.CannotSwim, SelectedAnimal.Name));
         RefreshAll();
     }
 
@@ -334,7 +337,7 @@ public class MainViewModel : ViewModelBase
             return;
 
         if (SelectedAnimal is IClimb climber) AddLog(climber.Climb());
-        else AddLog($"{SelectedAnimal.Name} ei oska ronida.");
+        else AddLog(string.Format(Strings.CannotClimb, SelectedAnimal.Name));
         RefreshAll();
     }
 
@@ -345,11 +348,12 @@ public class MainViewModel : ViewModelBase
 
         IFly? flyer = SelectedAnimal as IFly;
         if (flyer != null) AddLog(flyer.Fly());
-        else AddLog($"{SelectedAnimal.Name} ei oska lennata.");
+        else AddLog(string.Format(Strings.CannotFly, SelectedAnimal.Name));
         RefreshAll();
     }
 
-    // ===== Vol.4: salvestamine ja laadimine =====
+    // ===== Vol.4/5: salvestamine ja laadimine =====
+    // ViewModel valib ainult koha (UI) ja näitab tulemust. Sammud teeb WorldPersistenceService.
 
     private async Task SaveWorldAsync()
     {
@@ -360,14 +364,12 @@ public class MainViewModel : ViewModelBase
         IsBusy = true;
         try
         {
-            WorldDto dto = WorldMapper.ToDto(_world); // andmete koopia, mitte aknad ega käsud
-            await _storage.SaveAsync(dto, location);
-            AddLog($"Maailm salvestati: {location} ({dto.Animals.Count} looma, {dto.Groups.Count} rühma)");
+            await _worldService.SaveAsync(_world, location);
+            AddLog(string.Format(Strings.LogSaved, location, _world.AllAnimals.Count(), _world.Sections.Count));
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
-                                      or InvalidDataException or SqlException or InvalidOperationException)
+        catch (WorldStorageException ex)
         {
-            AddLog("Salvestamine ebaõnnestus: " + ex.Message);
+            AddLog(string.Format(Strings.SaveFailed, ex.Message));
         }
         finally
         {
@@ -384,15 +386,13 @@ public class MainViewModel : ViewModelBase
         IsBusy = true;
         try
         {
-            WorldDto dto = await _storage.LoadAsync(location);
-            ZooWorld loaded = WorldMapper.FromDto(dto); // kontroll; vea korral erind
-            ReplaceWorld(loaded);                       // alles nüüd asendame nähtava maailma
-            AddLog($"Maailm laaditi: {location} ({loaded.AllAnimals.Count()} looma)");
+            ZooWorld loaded = await _worldService.LoadAsync(location); // lugemine + kontroll
+            ReplaceWorld(loaded);                                      // alles nüüd asendame nähtava maailma
+            AddLog(string.Format(Strings.LogLoaded, location, loaded.AllAnimals.Count()));
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
-                                      or InvalidDataException or SqlException or InvalidOperationException)
+        catch (WorldStorageException ex)
         {
-            AddLog("Laadimine ebaõnnestus, senine maailm jäi alles: " + ex.Message);
+            AddLog(string.Format(Strings.LoadFailed, ex.Message));
         }
         finally
         {

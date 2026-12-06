@@ -6,10 +6,15 @@ namespace CrazyZoo.Wpf.Services;
 // Seadistus failist appsettings.json (kopeeritakse exe kõrvale)
 public class AppSettings
 {
-    // "File" = JSON/XML failid, "Sql" = LocalDB
+    // "File" = JSON/XML failid, "AdoNet" (või "Sql") = LocalDB + ADO.NET, "Ef" = LocalDB + EF Core
     public string Storage { get; set; } = "File";
 
+    // ADO.NET andmebaas (tabelid loob db/create.sql)
     public string ConnectionString { get; set; } = "";
+
+    // EF Core andmebaas (skeemi loovad migratsioonid)
+    public string EfConnectionString { get; set; } =
+        @"Server=(localdb)\MSSQLLocalDB;Database=CrazyZooEf;Integrated Security=true;TrustServerCertificate=true";
 
     public static AppSettings Load()
     {

@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crazy Zoo</value>
+    <comment>Akna pealkiri</comment>
+  </data>
+  <data name="TabZoo" xml:space="preserve">
+    <value>Loomaaed</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>Rühm (hoidla):</value>
+  </data>
+  <data name="AnimalsLabel" xml:space="preserve">
+    <value>Loomad</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Nimi:</value>
+  </data>
+  <data name="AddAnimal" xml:space="preserve">
+    <value>Lisa loom</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="RemoveSelected" xml:space="preserve">
+    <value>Eemalda valitud</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="MoveToGroupLabel" xml:space="preserve">
+    <value>Vii teise rühma:</value>
+  </data>
+  <data name="MoveToGroup" xml:space="preserve">
+    <value>Vii rühma</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="StorageHeader" xml:space="preserve">
+    <value>Salvestamine</value>
+  </data>
+  <data name="SaveWorld" xml:space="preserve">
+    <value>Salvesta maailm</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="LoadWorld" xml:space="preserve">
+    <value>Laadi maailm</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="EnergyLabel" xml:space="preserve">
+    <value>Energia:</value>
+  </data>
+  <data name="HungerLabel" xml:space="preserve">
+    <value>Nälg:</value>
+  </data>
+  <data name="MoodLabel" xml:space="preserve">
+    <value>Meeleolu:</value>
+  </data>
+  <data name="ReactionCountLabel" xml:space="preserve">
+    <value>Reageeritud kordi: </value>
+  </data>
+  <data name="Feed" xml:space="preserve">
+    <value>Söötmine</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Rest" xml:space="preserve">
+    <value>Puhka</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Sound" xml:space="preserve">
+    <value>Hääl</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="CrazyAction" xml:space="preserve">
+    <value>CrazyAction!</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Swim" xml:space="preserve">
+    <value>Ujuda</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Climb" xml:space="preserve">
+    <value>Ronida</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Fly" xml:space="preserve">
+    <value>Lennata</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="TabLog" xml:space="preserve">
+    <value>Logi</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="TabSearch" xml:space="preserve">
+    <value>Otsing (Where)</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Nimi või liik: </value>
+  </data>
+  <data name="TabByEnergy" xml:space="preserve">
+    <value>Energia järgi (OrderBy)</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="TabSummary" xml:space="preserve">
+    <value>Kokkuvõte (GroupBy)</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="AnimalsCountSuffix" xml:space="preserve">
+    <value> looma</value>
+    <comment>GroupBy rea lõpp</comment>
+  </data>
+  <data name="TemplateEnergy" xml:space="preserve">
+    <value>) – energia </value>
+    <comment>Looma rea mall</comment>
+  </data>
+  <data name="TemplateMood" xml:space="preserve">
+    <value>, meeleolu </value>
+    <comment>Looma rea mall</comment>
+  </data>
+  <data name="TabForecast" xml:space="preserve">
+    <value>Prognoos (Vol.3)</value>
+    <comment>Vahekaart</comment>
+  </data>
+  <data name="ForecastStep1" xml:space="preserve">
+    <value>1. Hetktõmmis</value>
+  </data>
+  <data name="NewSnapshot" xml:space="preserve">
+    <value>Tee uus hetktõmmis</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="ForecastStep2" xml:space="preserve">
+    <value>2. Vali loomad</value>
+  </data>
+  <data name="RunEnergy" xml:space="preserve">
+    <value>energia</value>
+  </data>
+  <data name="RunHunger" xml:space="preserve">
+    <value>, nälg</value>
+  </data>
+  <data name="RunMood" xml:space="preserve">
+    <value>, meeleolu</value>
+  </data>
+  <data name="MakeErrorDemo" xml:space="preserve">
+    <value>tekita viga (demo)</value>
+  </data>
+  <data name="ForecastStep3" xml:space="preserve">
+    <value>3. Töömaht (simuleeritud päevi iga plaani kohta)</value>
+  </data>
+  <data name="DaysFormat" xml:space="preserve">
+    <value>{0:N0} päeva</value>
+    <comment>{0} = päevade arv</comment>
+  </data>
+  <data name="ForecastStep4" xml:space="preserve">
+    <value>4. Käivita</value>
+  </data>
+  <data name="RunSequential" xml:space="preserve">
+    <value>Käivita järjestikku</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="RunParallel" xml:space="preserve">
+    <value>Käivita paralleelselt</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Tühista</value>
+    <comment>Nupp</comment>
+  </data>
+  <data name="ReportHeader" xml:space="preserve">
+    <value>Raport</value>
+  </data>
+  <data name="ColAnimal" xml:space="preserve">
+    <value>Loom</value>
+    <comment>Tabeli veerg</comment>
+  </data>
+  <data name="ColStatus" xml:space="preserve">
+    <value>Olek</value>
+    <comment>Tabeli veerg</comment>
+  </data>
+  <data name="ColResult" xml:space="preserve">
+    <value>Tulemus või veateade</value>
+    <comment>Tabeli veerg</comment>
+  </data>
+  <data name="ColDuration" xml:space="preserve">
+    <value>Kestus</value>
+    <comment>Tabeli veerg</comment>
+  </data>
+  <data name="ComparisonHeader" xml:space="preserve">
+    <value>Režiimide võrdlus</value>
+  </data>
+  <data name="ForecastHint" xml:space="preserve">
+    <value>Arvutus käib taustalõimedes, seega võid samal ajal vahekaardil 'Loomaaed' loomi edasi kasutada.</value>
+  </data>
+  <data name="StorageInfoFormat" xml:space="preserve">
+    <value>Teostus (DI): {0} – {1}</value>
+    <comment>{0} = teostuse klass, {1} = asukoht</comment>
+  </data>
+  <data name="SelectAnimalHint" xml:space="preserve">
+    <value>Vali loom listist</value>
+  </data>
+  <data name="ErrorFormat" xml:space="preserve">
+    <value>Viga: {0}</value>
+    <comment>{0} = veateade</comment>
+  </data>
+  <data name="LogAdded" xml:space="preserve">
+    <value>Lisati: #{0} {1}</value>
+    <comment>{0} = ID, {1} = loom</comment>
+  </data>
+  <data name="LogRemoved" xml:space="preserve">
+    <value>Eemaldati: #{0} {1}</value>
+    <comment>{0} = ID, {1} = loom</comment>
+  </data>
+  <data name="LogMoved" xml:space="preserve">
+    <value>{0} viidi rühma {1}.</value>
+    <comment>{0} = nimi, {1} = rühm</comment>
+  </data>
+  <data name="FoodNotInteger" xml:space="preserve">
+    <value>Viga: toidukogus peab olema täisarv.</value>
+  </data>
+  <data name="CannotSwim" xml:space="preserve">
+    <value>{0} ei oska ujuda.</value>
+    <comment>{0} = nimi</comment>
+  </data>
+  <data name="CannotClimb" xml:space="preserve">
+    <value>{0} ei oska ronida.</value>
+    <comment>{0} = nimi</comment>
+  </data>
+  <data name="CannotFly" xml:space="preserve">
+    <value>{0} ei oska lennata.</value>
+    <comment>{0} = nimi</comment>
+  </data>
+  <data name="LogSaved" xml:space="preserve">
+    <value>Maailm salvestati: {0} ({1} looma, {2} rühma)</value>
+    <comment>{0} = asukoht</comment>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Salvestamine ebaõnnestus: {0}</value>
+    <comment>{0} = veateade</comment>
+  </data>
+  <data name="LogLoaded" xml:space="preserve">
+    <value>Maailm laaditi: {0} ({1} looma)</value>
+    <comment>{0} = asukoht</comment>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Laadimine ebaõnnestus, senine maailm jäi alles: {0}</value>
+    <comment>{0} = veateade</comment>
+  </data>
+  <data name="ForecastInitialStatus" xml:space="preserve">
+    <value>Vali loomad ja töömaht ning käivita arvutus.</value>
+  </data>
+  <data name="CompareInitial" xml:space="preserve">
+    <value>Käivita mõlemad režiimid, et neid võrrelda.</value>
+  </data>
+  <data name="ElapsedFormat" xml:space="preserve">
+    <value>Möödunud aeg: {0:F1} s</value>
+  </data>
+  <data name="SnapshotFormat" xml:space="preserve">
+    <value>Hetktõmmis tehtud kell {0:HH:mm:ss} ({1} looma)</value>
+  </data>
+  <data name="SelectAtLeastOne" xml:space="preserve">
+    <value>Vali vähemalt üks loom.</value>
+  </data>
+  <data name="ModeParallel" xml:space="preserve">
+    <value>Paralleelne</value>
+  </data>
+  <data name="ModeSequential" xml:space="preserve">
+    <value>Järjestikune</value>
+  </data>
+  <data name="RunningFormat" xml:space="preserve">
+    <value>{0} arvutus käib ({1} looma, {2:N0} päeva)...</value>
+    <comment>{0} = režiim</comment>
+  </data>
+  <data name="TotalFormat" xml:space="preserve">
+    <value>{0}: kogu töö aeg {1:F2} s</value>
+    <comment>{0} = režiim</comment>
+  </data>
+  <data name="DoneFormat" xml:space="preserve">
+    <value>Valmis. Õnnestus: {0}, viga: {1}, tühistatud: {2}.</value>
+  </data>
+  <data name="Canceling" xml:space="preserve">
+    <value>Tühistan...</value>
+  </data>
+  <data name="CompareRunOther" xml:space="preserve">
+    <value>Käivita ka teine režiim, et neid võrrelda.</value>
+  </data>
+  <data name="CompareDifferentInput" xml:space="preserve">
+    <value>Režiimides valiti erinev arv loomi – sisend pole sama.</value>
+  </data>
+  <data name="CompareTimesFormat" xml:space="preserve">
+    <value>Järjestikune: {0:F2} s | Paralleelne: {1:F2} s</value>
+  </data>
+  <data name="CompareFasterFormat" xml:space="preserve">
+    <value> | paralleelne oli {0:F1}× kiirem.</value>
+  </data>
+  <data name="CompareNoSpeed" xml:space="preserve">
+    <value> | kiirust ei võrrelda, sest mõni arvutus lõppes vea või tühistusega.</value>
+  </data>
+  <data name="CompareNoResults" xml:space="preserve">
+    <value>Tulemusi pole võrrelda (pole looma, kes õnnestus mõlemas režiimis).</value>
+  </data>
+  <data name="CompareResultsFormat" xml:space="preserve">
+    <value>Tulemused kattuvad: {0}/{1} looma</value>
+    <comment>{0} = kattuvad, {1} = võrreldud</comment>
+  </data>
+</root>

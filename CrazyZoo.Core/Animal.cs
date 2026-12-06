@@ -2,8 +2,13 @@
 
 public abstract class Animal
 {
+    // Entity: loomal on Id. Olek ja rühm võivad muutuda, Id jääb samaks.
     public int Id { get; }
-    public string Name { get; }
+
+    // Nime hoiab väärtusobjekt AnimalName, väljapoole näidatakse teksti
+    private readonly AnimalName _name;
+    public string Name => _name.Value;
+
     public string Species { get; }
 
     public int Energy { get; private set; } = 50;
@@ -13,13 +18,9 @@ public abstract class Animal
     {
         if (id <= 0)
             throw new ArgumentException("ID peab olema positiivne täisarv.");
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Nimi ei tohi olla tühi.");
-        if (name.Trim().Length > 20)
-            throw new ArgumentException("Nimi on liiga pikk (max 20 märki).");
 
         Id = id;
-        Name = name.Trim();
+        _name = new AnimalName(name); // väärtusobjekt kontrollib nime reeglit
         Species = species;
     }
 

@@ -29,6 +29,6 @@ public class FileWorldStorage : IWorldStorage
             return _json;
         if (extension == ".xml")
             return _xml;
-        throw new InvalidDataException("Toetatud on ainult .json ja .xml failid.");
+        throw new WorldStorageException("Toetatud on ainult .json ja .xml failid.");
     }
 }

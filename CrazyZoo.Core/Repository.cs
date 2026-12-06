@@ -40,6 +40,8 @@ public class Repository<T> : IRepository<T> where T : Animal
 
     public IEnumerable<T> GetAll() => _items.ToList();
 
+    public int Count => _items.Count;
+
     public T? Find(Func<T, bool> predicate) => _items.FirstOrDefault(predicate);
 
     // Käivitab looma CrazyAction'i ja teatab sellest teistele sama hoidla loomadele.

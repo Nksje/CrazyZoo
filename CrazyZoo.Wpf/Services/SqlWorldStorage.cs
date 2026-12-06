@@ -16,7 +16,33 @@ public class SqlWorldStorage : IWorldStorage
         _connectionString = connectionString;
     }
 
+    // Vol.5: tehnilised vead (SqlException jne) teisendatakse WorldStorageException'iks,
+    // et ViewModel ei peaks ADO.NET-i tundma.
     public async Task SaveAsync(WorldDto world, string path, CancellationToken token = default)
+    {
+        try
+        {
+            await SaveCoreAsync(world, path, token);
+        }
+        catch (Exception ex) when (ex is SqlException or InvalidOperationException)
+        {
+            throw new WorldStorageException("Salvestamine andmebaasi ebaõnnestus (ADO.NET): " + ex.Message, ex);
+        }
+    }
+
+    public async Task<WorldDto> LoadAsync(string path, CancellationToken token = default)
+    {
+        try
+        {
+            return await LoadCoreAsync(path, token);
+        }
+        catch (Exception ex) when (ex is SqlException or InvalidOperationException)
+        {
+            throw new WorldStorageException("Laadimine andmebaasist ebaõnnestus (ADO.NET): " + ex.Message, ex);
+        }
+    }
+
+    private async Task SaveCoreAsync(WorldDto world, string path, CancellationToken token)
     {
         await using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync(token);
@@ -43,7 +69,7 @@ public class SqlWorldStorage : IWorldStorage
         }
     }
 
-    public async Task<WorldDto> LoadAsync(string path, CancellationToken token = default)
+    private async Task<WorldDto> LoadCoreAsync(string path, CancellationToken token)
     {
         await using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync(token);
@@ -57,7 +83,7 @@ public class SqlWorldStorage : IWorldStorage
             cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = path;
             await using SqlDataReader reader = await cmd.ExecuteReaderAsync(token);
             if (!await reader.ReadAsync(token))
-                throw new InvalidDataException($"Andmebaasis pole maailma nimega '{path}'.");
+                throw new WorldStorageException($"Andmebaasis pole maailma nimega '{path}'.");
             worldId = reader.GetInt32(0);
             world.Version = reader.GetInt32(1);
         }
